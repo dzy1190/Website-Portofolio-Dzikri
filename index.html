@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhamad Dzikri - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+        
+        * {
+            font-family: 'Press Start 2P', cursive;
+        }
+        
+        body {
+            background: #000;
+            overflow-x: hidden;
+        }
+        
+        .pixel-border {
+            box-shadow: 
+                0 0 0 2px #fff,
+                0 0 0 4px #00ff00,
+                0 0 20px #00ff00;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00, 0 0 30px #00ff00;
+        }
+        
+        .arcade-button {
+            transition: all 0.1s;
+            box-shadow: 0 4px 0 #005500;
+        }
+        
+        .arcade-button:hover {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #005500;
+        }
+        
+        .arcade-button:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #005500;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        .blink {
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #fff;
+            animation: twinkle 2s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+        
+        .coin {
+            display: inline-block;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+        
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 255, 0, 0.05) 0px,
+                transparent 1px,
+                transparent 2px,
+                rgba(0, 255, 0, 0.05) 3px
+            );
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body class="text-green-400">
+    <div class="scanline"></div>
+    <div id="stars"></div>
+    <div class="container mx-auto px-4 py-8 max-w-6xl relative z-10">
+        <header class="text-center mb-12 slide-in">
+            <div class="mb-6">
+                <img src="./assets/image7.png" alt="Alien Icon" class="w-20 h-20 mx-auto">
+            </div>
+            <h1 class="text-4xl md:text-6xl mb-4 glow-text">MUHAMAD DZIKRI</h1>
+            <p class="text-sm md:text-base mb-4">[ PRESS START TO CONTINUE <span class="blink">_</span> ]</p>
+            <div class="flex justify-center gap-2 items-center text-yellow-400">
+                <img src="./assets/image6.png" alt="Coin" class="w-8 h-8 coin">
+                <span>LEVEL 99</span>
+                <img src="./assets/image6.png" alt="Coin" class="w-8 h-8 coin">
+            </div>
+        </header>
+
+        <section class="pixel-border bg-black p-6 mb-8 slide-in">
+            <h2 class="text-2xl mb-6 text-yellow-400 flex items-center justify-center gap-2">
+                <img src="./assets/image1.png" alt="Keahlian" class="w-10 h-10"> PLAYER STATS <img src="./assets/image1.png" alt="Lightning" class="w-10 h-10">
+            </h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-lg mb-4 text-pink-400 flex items-center gap-2">
+                        <img src="./assets/image2.png" alt="SKill" class="w-7 h-7"> SKILLS
+                    </h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-2">
+                            <span class="text-green-400">▶</span> Komunikatif
+                            <span class="ml-auto">█████████░</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="text-green-400">▶</span> Website Designer
+                            <span class="ml-auto">████████░░</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="text-green-400">▶</span> Junior Front End
+                            <span class="ml-auto">█████████░</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="text-green-400">▶</span> Graphic Design
+                            <span class="ml-auto">████████░░</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg mb-4 text-cyan-400 flex items-center gap-2">
+                        <img src="./assets/image3.png" alt="Bahasa Pemograman" class="w-7 h-7"> FAVORITE WEAPONS
+                    </h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-2">
+                            <span class="text-yellow-400">★</span> Tailwind CSS
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="text-yellow-400">★</span> React
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="text-yellow-400">★</span> JavaScript
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid md:grid-cols-2 gap-8 mb-8">
+            <div class="pixel-border bg-black p-6 slide-in">
+                <h3 class="text-xl mb-4 text-purple-400 flex items-center gap-2">
+                    <img src="./assets/image4.png" alt="Framework Favorit" class="w-9 h-9"> POWER-UPS
+                </h3>
+                <div class="space-y-3 text-sm">
+                    <div class="flex items-center gap-2">
+                        <span class="text-red-400">♦</span> Laravel
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-red-400">♦</span> React Native
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pixel-border bg-black p-6 slide-in">
+                <h3 class="text-xl mb-4 text-orange-400 flex items-center gap-2">
+                    <img src="./assets/image5.png" alt="Sedang dalam pembelajaran" class="w-9 h-9"> LEARNING MODE
+                </h3>
+                <div class="flex items-center gap-2 text-sm">
+                    <span class="text-blue-400">◆</span>
+                    <span>Flutter</span>
+                    <span class="ml-auto blink text-yellow-400">[NEW!]</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="pixel-border bg-black p-6 mb-8 text-center slide-in">
+            <h3 class="text-2xl mb-6 text-yellow-400 flex items-center justify-center gap-2">
+                <img src="./assets/image8.png" alt="Globe" class="w-16 h-16"> CONNECT WITH ME
+            </h3>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="https://github.com/dzy1190" target="_blank" class="arcade-button bg-green-600 hover:bg-green-500 px-6 py-3 text-sm flex items-center gap-2">
+                    <img src="https://cdn-icons-png.flaticon.com/256/25/25231.png" alt="GitHub" class="w-6 h-6"> GITHUB
+                </a>
+                <a href="https://www.linkedin.com/in/muhamad-dzikri-hilmy-siraj-202884335/?trk=opento_sprofile_topcard" target="_blank" class="arcade-button bg-blue-600 hover:bg-blue-500 px-6 py-3 text-sm flex items-center gap-2">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSf_KBK_0_rRw9zkazLgksl6dNMasmTiN6SqA&s" alt="LinkedIn" class="w-5 h-5"> LINKEDIN
+                </a>
+                <a href="https://www.instagram.com/muhamadzikriii/" target="_blank" class="arcade-button bg-pink-600 hover:bg-pink-500 px-6 py-3 text-sm flex items-center gap-2">
+                    <img src="https://dreamfoundry.org/wp-content/uploads/2018/12/instagram-logo-png-transparent-background.png" alt="Instagram" class="w-5 h-5"> INSTAGRAM
+                </a>
+            </div>
+        </section>
+
+        <footer class="text-center">
+            <div class="pixel-border bg-black p-4 inline-block float">
+                <p class="text-sm mb-2">GAME OVER?</p>
+                <p class="text-xs text-yellow-400">INSERT COIN TO CONTINUE</p>
+                <p class="text-xs mt-2">© 2025 MUHAMAD DZIKRI</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function createStars() {
+            const container = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(star);
+            }
+        }
+
+        function slideInOnScroll() {
+            const elements = document.querySelectorAll('.slide-in');
+            elements.forEach((el, index) => {
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                }, index * 200);
+            });
+        }
+        document.querySelectorAll('.arcade-button').forEach(button => {
+            button.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 100);
+            });
+        });
+
+        createStars();
+        slideInOnScroll();
+
+        let konamiCode = [];
+        const pattern = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+        
+        document.addEventListener('keydown', (e) => {
+            konamiCode.push(e.key);
+            konamiCode.splice(-pattern.length - 1, konamiCode.length - pattern.length);
+            
+            if (konamiCode.join('').includes(pattern.join(''))) {
+                document.body.style.animation = 'rainbow 2s infinite';
+                alert('🎮 CHEAT CODE ACTIVATED! +30 LIVES! 🎮');
+            }
+        });
+    </script>
+</body>
+</html>
